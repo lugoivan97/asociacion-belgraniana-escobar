@@ -1,0 +1,615 @@
+/* ==========================================================================
+   RESET & ESTILOS GLOBALES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Hace que el salto entre secciones sea suave */
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    line-height: 1.6;
+    color: #333333;
+    background-color: #f9f9f9;
+}
+
+h1, h2, h3 {
+    font-family: 'Merriweather', serif;
+    color: #0b2f61; /* Azul/Celeste profundo institucional */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================================================
+   BARRA DE NAVEGACIÓN (HEADER)
+   ========================================================================== */
+.header-principal {
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.contenedor-nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    font-family: 'Merriweather', serif;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #0b2f61;
+}
+
+.menu-navegacion a {
+    margin-left: 20px;
+    font-weight: 600;
+    color: #555555;
+    transition: color 0.3s ease;
+}
+
+.menu-navegacion a:hover {
+    color: #0b2f61;
+}
+
+/* Botón llamativo para asociarse en el menú */
+.menu-navegacion .btn-nav {
+    background-color: #b89243; /* Dorado/Arena */
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.menu-navegacion .btn-nav:hover {
+    background-color: #947330;
+    color: #ffffff;
+}
+/* ==========================================================================
+   SECCIÓN HERO (PORTADA)
+   ========================================================================== */
+.hero {
+    position: relative;
+    height: 80vh; /* Ocupa el 80% de la altura de la pantalla */
+    background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80'); /* Imagen temporal, después la cambiamos por una local */
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+}
+
+/* Capa oscura encima de la foto para mejorar el contraste del texto */
+.overlay-hero {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(11, 47, 97, 0.6); /* Azul institucional con 60% de transparencia */
+    z-index: 1;
+}
+
+/* Contenedor del texto para que quede por encima de la capa oscura */
+.contenido-hero {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.contenido-hero h1 {
+    font-size: 3rem;
+    color: #ffffff; /* Sobrescribe el azul por defecto */
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.contenido-hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    font-weight: 400;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Botón principal de la portada */
+.btn-hero {
+    display: inline-block;
+    background-color: #b89243; /* Dorado */
+    color: #ffffff;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.btn-hero:hover {
+    background-color: #ffffff;
+    color: #0b2f61; /* Cambia a azul al pasar el mouse */
+    transform: translateY(-2px); /* Sutil efecto de levante */
+}
+/* ==========================================================================
+   SECCIÓN HISTORIA Y GALERÍA
+   ========================================================================== */
+.seccion-historia {
+    padding: 80px 20px;
+    background-color: #ffffff;
+}
+
+.contenedor-bloque {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 50px; /* Espacio entre las dos columnas */
+    align-items: center;
+}
+
+/* Columna de Texto */
+.columna-texto {
+    flex: 1; /* Ocupa la mitad del espacio */
+}
+
+.columna-texto h2 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+/* Línea dorada decorativa debajo del título */
+.linea-decorativa {
+    width: 60px;
+    height: 4px;
+    background-color: #b89243;
+    margin-bottom: 25px;
+}
+
+.columna-texto p {
+    font-size: 1.1rem;
+    color: #555555;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+/* Columna de la Galería */
+.columna-galeria {
+    flex: 1; /* Ocupa la otra mitad del espacio */
+}
+
+.cuadrícula-fotos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Grilla de 2x2 */
+    gap: 15px;
+}
+
+.foto-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.foto-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Hace que la imagen no se deforme */
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+/* Efecto Zoom Pro al pasar el mouse por la foto */
+.foto-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Texto flotante sobre las fotos */
+.pie-foto {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    color: #ffffff;
+    padding: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+/* ==========================================================================
+   SECCIÓN INFORMATIVA (INSTITUCIONAL)
+   ========================================================================== */
+.seccion-informativa {
+    padding: 80px 20px;
+    background-color: #f4f6f9; /* Fondo gris claro institucional */
+}
+
+.contenedor-institucional {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Títulos centrados */
+.seccion-informativa h2 {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.linea-decorativa-centro {
+    width: 60px;
+    height: 4px;
+    background-color: #b89243;
+    margin: 0 auto 25px auto; /* Centrada horizontalmente */
+}
+
+.subtitulo-seccion {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #666666;
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+}
+
+/* Grilla de Pilares/Objetivos */
+.grilla-pilares {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 70px;
+}
+
+.pilar-card {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 6px;
+    border-left: 4px solid #0b2f61; /* Detalle celeste a la izquierda */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.pilar-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.pilar-card p {
+    color: #555555;
+    font-size: 1rem;
+}
+
+/* Bloque de Comisión Directiva */
+.bloque-comision {
+    margin-top: 40px;
+}
+
+.grilla-comision {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.miembro-card {
+    background-color: #ffffff;
+    padding: 25px;
+    text-align: center;
+    border-radius: 6px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eef1f5;
+}
+
+.avatar-miembro {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.miembro-card h4 {
+    font-size: 1.1rem;
+    color: #b89243; /* Rol en dorado */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.nombre-miembro {
+    font-family: 'Merriweather', serif;
+    font-size: 1.1rem;
+    color: #0b2f61;
+    font-weight: bold;
+}
+/* ==========================================================================
+   SECCIÓN CONTACTO Y FORMULARIO
+   ========================================================================== */
+.seccion-contacto {
+    padding: 80px 20px;
+    background-color: #ffffff;
+}
+
+.contenedor-contacto {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 60px;
+}
+
+.bloque-formulario {
+    flex: 1.5; /* Le damos un poco más de espacio al formulario */
+}
+
+.instrucciones-form {
+    color: #666666;
+    margin-bottom: 30px;
+    font-size: 1.05rem;
+}
+
+/* Estilos de los campos del formulario */
+.grupo-campo {
+    margin-bottom: 20px;
+}
+
+.grupo-campo-doble {
+    display: flex;
+    gap: 20px;
+}
+
+.grupo-campo-doble .grupo-campo {
+    flex: 1;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333333;
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto de foco profesional al hacer click en los campos */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #0b2f61;
+    box-shadow: 0 0 5px rgba(11, 47, 97, 0.2);
+}
+
+.btn-enviar {
+    background-color: #0b2f61; /* Azul principal */
+    color: #ffffff;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-enviar:hover {
+    background-color: #061c3b;
+}
+
+/* Columna de Datos de Contacto */
+.bloque-datos-contacto {
+    flex: 1;
+    background-color: #f4f6f9;
+    padding: 40px;
+    border-radius: 6px;
+    height: fit-content;
+}
+
+.bloque-datos-contacto h3 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+}
+
+.dato-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    align-items: flex-start;
+}
+
+.icono-contacto {
+    font-size: 1.5rem;
+    background-color: #ffffff;
+    padding: 10px;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.dato-item h4 {
+    font-size: 1.05rem;
+    color: #333333;
+    margin-bottom: 4px;
+}
+
+.dato-item p {
+    color: #666666;
+    font-size: 0.95rem;
+}
+
+/* Botón de WhatsApp integrado */
+.btn-whatsapp {
+    display: inline-block;
+    background-color: #25d366;
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn-whatsapp:hover {
+    background-color: #128c7e;
+}
+
+/* ==========================================================================
+   FOOTER (PIE DE PÁGINA)
+   ========================================================================== */
+.footer-principal {
+    background-color: #0b2f61;
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.95rem;
+    border-top: 4px solid #b89243; /* Detalle dorado divisorio */
+}
+/* ==========================================================================
+   DISEÑO RESPONSIVE (ADAPTACIÓN A CELULARES Y TABLETS)
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* Barra de navegación */
+    .contenedor-nav {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .menu-navegacion a {
+        margin: 0 10px;
+        display: inline-block;
+    }
+
+    /* Portada (Hero) */
+    .contenido-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .contenido-hero p {
+        font-size: 1rem;
+    }
+
+    /* Sección Historia y Contacto (Pasan de 2 columnas a 1 sola) */
+    .contenedor-bloque, 
+    .contenedor-contacto {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .grupo-campo-doble {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    /* Grilla de fotos pasa a ser de una sola columna en pantallas muy chicas */
+    .cuadrícula-fotos {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==========================================================================
+   CARTEL DE ÉXITO PERSONALIZADO (MODAL)
+   ========================================================================== */
+/* Fondo oscuro translúcido que cubre toda la pantalla */
+.modal-oculto {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(11, 47, 97, 0.5); /* Azul institucional transparente */
+    backdrop-filter: blur(5px); /* Efecto borroso de fondo moderno */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+/* Clase que activaremos con JS para mostrar el cartel */
+.modal-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* La cajita blanca del cartel */
+.contenido-modal {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border-top: 5px solid #b89243; /* Detalle dorado arriba */
+    transform: translateY(-20px);
+    transition: transform 0.4s ease;
+}
+
+/* Sutil efecto de caída cuando aparece */
+.modal-visible .contenido-modal {
+    transform: translateY(0);
+}
+
+.icono-exito {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    animation: flotar 2s ease-in-out infinite;
+}
+
+.contenido-modal h3 {
+    font-size: 1.8rem;
+    color: #0b2f61;
+    margin-bottom: 10px;
+}
+
+.contenido-modal p {
+    color: #555555;
+    font-size: 1.05rem;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* Botón de cierre del cartel */
+#btn-cerrar-modal {
+    background-color: #0b2f61;
+    color: #ffffff;
+    border: none;
+    padding: 10px 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#btn-cerrar-modal:hover {
+    background-color: #b89243; /* Cambia a dorado */
+}
+
+/* Animación sutil para el pergamino */
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
